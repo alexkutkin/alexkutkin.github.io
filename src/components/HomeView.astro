@@ -62,7 +62,7 @@ const notes = page.data.map((entry) => ({
               <div class="project__links">
                 {"collection" in project && (
                   <a class="project__link" href={project.collection}>
-                    {t.home.openCollection} <span aria-hidden="true">↗</span>
+                    <span>{t.home.openCollection}&nbsp;<span aria-hidden="true">↗</span></span>
                   </a>
                 )}
                 <a class="project__link" href={project.href} aria-label={`${project.title} · GitHub`}>
