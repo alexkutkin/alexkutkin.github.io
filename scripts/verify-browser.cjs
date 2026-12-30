@@ -381,6 +381,13 @@ async function runSite({ browser, baseUrl, artifactDir, report, expectedArticles
 
         if (route.kind === "home" && route.path === `/${route.lang}/`) {
           await checkContactSizing(page, `${route.lang} desktop home`);
+          const projects = page.locator(".project-list .project");
+          const titles = await projects.locator("h2").allTextContents();
+          check(`${label} lists Sidequest first`, titles.join(",") === "Sidequest,PasteHatch,Herdr Tray", titles.join(", "));
+          const links = await projects.first().locator("a").evaluateAll((anchors) => anchors.map((a) => a.href));
+          check(`${label} links the collection and its repository`, links.join(",") === "https://alexkutkin.com/sidequest/,https://github.com/alexkutkin/sidequest", links.join(", "));
+          const [featured, left, right] = await projects.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
+          check(`${label} spans Sidequest across both project columns`, featured && left && right && featured.left === left.left && featured.right === right.right && featured.bottom <= left.top && left.top === right.top && left.right <= right.left, JSON.stringify([featured, left, right]));
           check(`${label} shows the localized project and profile labels`, info.mainText.includes(route.lang === "ru" ? "Личные проекты" : "Personal projects") && info.mainText.includes(route.lang === "ru" ? "Профили" : "Profiles"), info.mainText);
         }
         if (route.kind === "home" && route.path === "/en/") {

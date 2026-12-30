@@ -56,13 +56,20 @@ const notes = page.data.map((entry) => ({
       <div class="project-list">
         {
           projects.map((project) => (
-            <article class="project">
+            <article class:list={["project", { "project--featured": project.id === "sidequest" }]}>
               <h2 class="project__title">{project.title}</h2>
               <p class="project__description">{t.home.projects[project.id]}</p>
-              <a class="project__link" href={project.href}>
-                <Icon name="github" />
-                <span>GitHub</span>
-              </a>
+              <div class="project__links">
+                {"collection" in project && (
+                  <a class="project__link" href={project.collection}>
+                    {t.home.openCollection} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                <a class="project__link" href={project.href} aria-label={`${project.title} · GitHub`}>
+                  <Icon name="github" />
+                  <span>GitHub</span>
+                </a>
+              </div>
             </article>
           ))
         }

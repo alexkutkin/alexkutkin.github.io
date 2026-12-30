@@ -1,5 +1,11 @@
 export const projects = [
   {
+    id: "sidequest",
+    title: "Sidequest",
+    collection: "https://alexkutkin.com/sidequest/",
+    href: "https://github.com/alexkutkin/sidequest",
+  },
+  {
     id: "pasteHatch",
     title: "PasteHatch",
     href: "https://github.com/alexkutkin/paste-hatch",
